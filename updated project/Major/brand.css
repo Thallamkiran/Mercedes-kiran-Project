@@ -1,0 +1,320 @@
+/* -------------------------------------------------- */
+/* BRAND PAGE — MERCEDES INSPIRED THEME (GearUp)      */
+/* -------------------------------------------------- */
+
+/* ----------- Base Theme ----------- */
+:root {
+  --primary-dark: #0a0a0a;
+  --secondary-dark: #1b1b1b;
+  --accent-gold: #d4af37;
+  --soft-gold: #c9b15a;
+  --action-blue: #00a9e0;
+  --text-light: #f5f5f5;
+  --text-muted: #aaa;
+  --transition-speed: 0.3s;
+  --max-width: 1200px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* -------------------------------------------------- */
+/* TOP BANNER (Your Perfect Vehicle Awaits)           */
+/* -------------------------------------------------- */
+
+.top-banner {
+  background: linear-gradient(90deg, #040404, #b7a14e);
+  text-align: center;
+  color: #fff;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------- */
+/* HEADER / NAVBAR                                    */
+/* -------------------------------------------------- */
+
+.luxury-header {
+  background-color: #111;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.main-navbar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #ccc;
+  font-weight: 600;
+  transition: all var(--transition-speed) ease;
+  padding: 8px 15px;
+  border-radius: 5px;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: #fff;
+}
+
+.nav-links li a.active-link {
+  background-color: #1b1b1b;
+  color: #fefefe;
+}
+
+.nav-links li a.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-gold);
+  border-radius: 3px;
+}
+
+/* Logo */
+.mercedes-logo {
+  width: 45px;
+  filter: drop-shadow(0px 0px 8px rgba(212, 175, 55, 0.6));
+  transition: all 0.4s ease;
+}
+
+.mercedes-logo:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0px 0px 14px rgba(255, 215, 0, 0.9));
+}
+
+/* Right-side icons */
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-icons i {
+  transition: color 0.3s ease;
+}
+
+.nav-icons i:hover {
+  color: var(--accent-gold);
+}
+
+.cart-link:hover {
+  color: var(--action-blue);
+}
+
+/* -------------------------------------------------- */
+/* HERO SECTION — Brand Mission                       */
+/* -------------------------------------------------- */
+
+.brand-mission-hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(180deg, #0f0f0f 40%, #141414 100%);
+  box-shadow: inset 0 -20px 40px rgba(255, 215, 0, 0.05);
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent-gold);
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.mission-text {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.mission-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: #111;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 30px 50px;
+  border-radius: 15px;
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 169, 224, 0.1);
+}
+
+.stat-box span {
+  display: block;
+  color: var(--action-blue);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.stat-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+/* -------------------------------------------------- */
+/* BRAND HISTORY / TIMELINE                           */
+/* -------------------------------------------------- */
+
+.brand-history {
+  padding: 80px 20px;
+  text-align: center;
+  background: #0f0f0f;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent-gold);
+  font-size: 2rem;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background: var(--accent-gold);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  border-radius: 10px;
+}
+
+.timeline-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.timeline-item {
+  background: #111;
+  border-left: 3px solid var(--accent-gold);
+  padding: 25px;
+  border-radius: 8px;
+  width: 250px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.timeline-year {
+  color: var(--action-blue);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* -------------------------------------------------- */
+/* TESTIMONIALS SECTION                               */
+/* -------------------------------------------------- */
+
+.brand-testimonials {
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #0e0e0e, #121212);
+  text-align: center;
+}
+
+.testimonial-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.testimonial-card {
+  background: #111;
+  border-radius: 12px;
+  padding: 30px;
+  width: 320px;
+  color: var(--text-light);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+  transform: translateY(-5px);
+}
+
+.quote {
+  font-style: italic;
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+.client {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------- */
+/* FOOTER                                             */
+/* -------------------------------------------------- */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #000;
+  color: #888;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* -------------------------------------------------- */
+/* RESPONSIVE                                          */
+/* -------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .main-navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .mission-stats {
+    flex-direction: column;
+    align-items: center;
+  }
+  .timeline-container,
+  .testimonial-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}

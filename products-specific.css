@@ -1,0 +1,514 @@
+/* ------------------------------------------------ */
+/* --- FINAL LUXURY GLOBAL & HOME PAGE STYLES --- */
+/* ------------------------------------------------ */
+
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+    /* Mercedes Palette */
+    --primary-dark: #121212;       
+    --accent-gold: #D4AF37;        
+    --light-text: #E0E0E0;         
+    --action-blue: #00A9E0;        
+    --nav-bg-dark: #1A1A1A;        
+    --transition-speed: 0.4s;      
+    --hover-gold-glow: #e6c268;    
+}
+
+/* Global Styles and Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--primary-dark);
+    color: var(--light-text);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+h1, .hero-content h1, .block-title { 
+    font-family: 'Playfair Display', serif; 
+    font-weight: 700;
+    color: white; 
+}
+a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--hover-gold-glow);
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.4); }
+    50% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.7); }
+    100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.4); }
+}
+
+/* --- Top Banner (MAKE YOUR DREAMS TRUE) --- */
+.top-banner {
+    background-color: #080808; 
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1); 
+}
+.banner-content {
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 20px;
+}
+.tagline {
+    font-size: 0.9em;
+    font-weight: 300;
+    margin: 0;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.7);
+    animation: fadeIn 1s ease-out; 
+}
+
+/* --- Main Header/Navigation --- */
+.luxury-header {
+    background-color: var(--nav-bg-dark); 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.main-navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 20px;
+    height: 70px; 
+}
+
+.mercedes-logo {
+    height: 45px; 
+    width: 45px;
+    order: 2; 
+    transition: transform 0.6s ease-in-out;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5)); 
+}
+.mercedes-logo:hover {
+    transform: rotateY(180deg) scale(1.1); 
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    order: 1; 
+}
+.nav-links li a {
+    color: var(--light-text);
+    padding: 24px 20px; 
+    display: block;
+    transition: color var(--transition-speed), background-color var(--transition-speed);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.nav-links li a:hover, .active-link {
+    color: var(--accent-gold);
+    background-color: rgba(212, 175, 55, 0.1); 
+    box-shadow: inset 0 -3px 0 0 var(--accent-gold); 
+}
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px; 
+    font-size: 1em; 
+    opacity: 0.9;
+    padding-right: 0; 
+    order: 3; 
+}
+.nav-icons span, .nav-icons a {
+    color: var(--light-text);
+    transition: color var(--transition-speed), transform var(--transition-speed);
+}
+.nav-icons span:hover, .nav-icons a:hover {
+    color: var(--accent-gold);
+    transform: translateY(-3px); 
+}
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    font-weight: 500;
+}
+
+
+/* --- Cinematic Hero Section (Home Page ONLY) --- */
+.cinematic-hero-container {
+    position: relative; 
+    overflow: hidden;
+    height: 60vh; 
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    
+    /* Background Image and Overlay - Corrected Path */
+    background: 
+        linear-gradient(to right, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 70%, transparent 100%),
+        url('assets/phto.jpg') no-repeat center center/cover;
+    
+    background-attachment: fixed; 
+    animation: fadeIn 1.5s ease-out; 
+}
+
+/* Subtle overlay glow */
+.cinematic-hero-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 10% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    z-index: 5;
+    pointer-events: none;
+    animation: pulseGlow 8s infinite alternate ease-in-out;
+}
+
+/* --- Hero Content (Home Page ONLY) --- */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 50px;
+    width: 100%;
+    text-align: left;
+}
+.hero-content span,
+.hero-content h1,
+.hero-content p,
+.hero-content .hero-cta {
+    animation: slideInUp 1s ease-out forwards; 
+    opacity: 0; 
+}
+.hero-content h1 { animation-delay: 0.2s; font-size: 4.8em; line-height: 1.05; text-shadow: 0 0 15px rgba(255,255,255,0.2); }
+.dream-days-text { animation-delay: 0s; font-size: 1.3em; color: var(--accent-gold); letter-spacing: 1.5px; }
+.hero-content p { animation-delay: 0.4s; font-size: 1.1em; max-width: 500px; line-height: 1.6; color: var(--light-text); }
+.hero-cta { 
+    animation-delay: 0.6s; 
+    background-color: var(--action-blue); 
+    color: white;
+    padding: 15px 35px; 
+    border-radius: 50px; 
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px rgba(0, 169, 224, 0.4); 
+    transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+.hero-cta:hover {
+    background-color: #007bb8;
+    transform: translateY(-5px) scale(1.02); 
+    box-shadow: 0 8px 25px rgba(0, 169, 224, 0.6);
+}
+
+/* --- Recommendations Section (Home Page Only) --- */
+.recommendations-section {
+    padding: 50px 20px 80px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.recommendations-title {
+    color: var(--light-text); 
+    margin-top: 0;
+    padding-top: 0;
+    font-size: 2.8em; 
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    animation: slideInUp 0.8s ease-out forwards;
+}
+.recommendations-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-gold);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.sub-brand-toggles {
+    display: flex;
+    justify-content: center; 
+    margin-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeIn 1s ease-out 0.3s forwards;
+    opacity: 0; 
+}
+.brand-tab {
+    background: none;
+    border: none;
+    color: var(--light-text);
+    padding: 12px 25px; 
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--transition-speed), color var(--transition-speed);
+    font-weight: 500;
+    font-size: 1.05em;
+    letter-spacing: 0.5px;
+}
+.brand-tab:hover {
+    color: var(--accent-gold);
+}
+.brand-tab.active {
+    border-bottom-color: var(--action-blue);
+    color: var(--action-blue);
+    font-weight: 600;
+}
+
+/* --- Recommendation Block Styles (Vertical List - HOME PAGE) --- */
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px; 
+    padding-top: 20px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.recommendation-block {
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a1a; 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    animation: slideInUp 0.8s ease-out forwards; 
+    opacity: 0; 
+}
+/* Stagger animation delays */
+.recommendations-grid .recommendation-block:nth-child(1) { animation-delay: 0.6s; }
+.recommendations-grid .recommendation-block:nth-child(2) { animation-delay: 0.8s; }
+
+.recommendation-block:hover {
+    transform: translateY(-10px) scale(1.01); 
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.3); 
+}
+
+.block-image {
+    margin-bottom: 0; 
+    overflow: hidden;
+    position: relative;
+    height: 250px; 
+    /* IMAGE SOURCE FOR HOME PAGE BLOCKS */
+    /* These images are placeholders specific to the blocks */
+}
+/* Default block image for G-Class (using placeholder image) */
+#block-g450d .block-image {
+    background: url('assets/adventure_suv.jpg') no-repeat center center/cover;
+}
+/* Default block image for GLE (using placeholder image) */
+#block-gle .block-image {
+    background: url('assets/comfort_cruiser.jpg') no-repeat center center/cover;
+}
+
+.car-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    transition: transform 0.6s ease; 
+}
+.recommendation-block:hover .car-thumbnail {
+    transform: scale(1.1); 
+}
+
+.block-details {
+    padding: 25px; 
+}
+.block-title {
+    font-size: 2.2em; 
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    color: white;
+}
+.block-description {
+    opacity: 0.8;
+    margin-bottom: 25px;
+    line-height: 1.7;
+    font-size: 1.05em;
+    color: var(--light-text);
+}
+
+.block-ctas {
+    display: flex;
+    gap: 25px; 
+    margin-top: 15px;
+}
+
+.block-cta-link {
+    font-size: 1.05em;
+    font-weight: 600; 
+    color: var(--action-blue); 
+    border-bottom: 2px solid var(--action-blue); 
+    padding-bottom: 3px;
+    transition: color var(--transition-speed), border-color var(--transition-speed), transform var(--transition-speed);
+}
+.block-cta-link:hover {
+    color: var(--hover-gold-glow); 
+    border-bottom-color: var(--hover-gold-glow);
+    transform: translateY(-2px); 
+}
+
+
+/* --- Footer --- */
+footer {
+    background-color: #0d0d0d; 
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 20px 0; 
+    font-size: 0.85em;
+    border-top: 1px solid rgba(183, 143, 69, 0.15); 
+    letter-spacing: 0.5px;
+    animation: fadeIn 1s ease-out 1s forwards; 
+    opacity: 0;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 3.5em;
+    }
+    .recommendations-grid {
+        grid-template-columns: 1fr; 
+        gap: 50px;
+    }
+    .recommendation-block {
+        max-width: 500px; 
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-navbar {
+        flex-wrap: wrap; 
+        justify-content: center;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        order: 2;
+        margin-top: 10px;
+    }
+    .nav-links li a {
+        padding: 10px 15px;
+    }
+    .mercedes-logo {
+        order: 1;
+        margin-right: auto;
+        margin-left: 20px;
+    }
+    .nav-icons {
+        order: 3;
+        margin-left: auto;
+        margin-right: 20px;
+        gap: 15px;
+    }
+
+    .hero-content {
+        padding: 0 30px;
+        text-align: center;
+    }
+    .hero-content h1 {
+        font-size: 2.8em;
+    }
+    .hero-content p {
+        font-size: 1em;
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .sub-brand-toggles {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .brand-tab {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    .block-title {
+        font-size: 1.8em;
+    }
+    .block-description {
+        font-size: 0.95em;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-banner {
+        padding: 8px 0;
+    }
+    .tagline {
+        font-size: 0.8em;
+        letter-spacing: 1px;
+    }
+    .mercedes-logo {
+        height: 35px;
+        width: 35px;
+        margin-left: 10px;
+    }
+    .nav-links li a {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+    .nav-icons {
+        gap: 10px;
+        font-size: 0.85em;
+        margin-right: 10px;
+    }
+    .hero-content {
+        padding: 0 15px;
+    }
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+    .hero-content p {
+        font-size: 0.9em;
+    }
+    .hero-cta {
+        padding: 10px 25px;
+        font-size: 0.9em;
+    }
+    .recommendations-title {
+        font-size: 2em;
+    }
+    .block-title {
+        font-size: 1.6em;
+    }
+    .block-ctas {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .block-cta-link {
+        font-size: 0.95em;
+        text-align: center;
+    }
+}

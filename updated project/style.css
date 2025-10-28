@@ -1,0 +1,281 @@
+/* ------------------------------------------------ */
+/* --- GLOBAL STYLES (applies to ALL pages) --- */
+/* ------------------------------------------------ */
+
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+    /* Mercedes Palette */
+    --primary-dark: #1A1A1A;       
+    --accent-gold: #B78F45;        
+    --light-text: #EBEBEB;         
+    --action-blue: #00A9E0;        
+    --nav-bg-dark: #232323;       
+    --transition-speed: 0.35s;
+}
+
+/* Global Styles and Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--primary-dark);
+    color: var(--light-text);
+    scroll-behavior: smooth;
+}
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+h1, .hero-content h1 {
+    font-family: 'Playfair Display', serif; 
+    font-weight: 700;
+}
+a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: color 0.35s;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Top Banner (MAKE YOUR DREAMS TRUE) --- */
+.top-banner {
+    background-color: #0d0d0d;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+}
+.banner-content {
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 20px;
+}
+.tagline {
+    font-size: 0.9em;
+    font-weight: 300;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* --- Main Header/Navigation --- */
+.luxury-header {
+    background-color: var(--nav-bg-dark); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.main-navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.mercedes-logo {
+    height: 40px; 
+    width: 40px;
+    order: 2; 
+    transition: opacity 0.3s;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    order: 1; 
+}
+.nav-links li a {
+    color: var(--light-text);
+    padding: 18px 20px;
+    display: block;
+    transition: color 0.3s, background-color 0.3s;
+}
+.nav-links li a:hover, .active-link {
+    color: var(--accent-gold);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.9em;
+    opacity: 0.8;
+    padding-right: 20px;
+    order: 3; 
+}
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 10px;
+}
+
+
+/* --- Cinematic Hero Section (Home Page ONLY) --- */
+.cinematic-hero-container {
+    position: relative; 
+    overflow: hidden;
+    height: 35vh; 
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    
+    /* FIX: Corrected image path to include 'assets/' */
+    background: 
+        linear-gradient(to right, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0.2) 80%, transparent 100%),
+        url('assets/phto.jpg') no-repeat center center/cover;
+    
+    background-color: transparent; 
+}
+
+/* --- Hero Content (Home Page ONLY) --- */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 50px;
+    width: 100%;
+    animation: fadeInUp 1.2s ease-out;
+    padding-top: 0; 
+    text-align: left;
+}
+.hero-content h1 {
+    font-size: 4em;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    color: white;
+}
+.dream-days-text {
+    font-size: 1.2em;
+    color: #7f7f7f;
+    font-family: 'Poppins', sans-serif;
+}
+.hero-cta {
+    background-color: var(--action-blue); 
+    color: white;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    display: inline-block;
+    margin-top: 30px;
+}
+.hero-cta:hover {
+    background-color: #007bb8;
+}
+
+/* --- Recommendations Section (Home Page Only) --- */
+.recommendations-section {
+    padding: 0 20px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.recommendations-title {
+    color: var(--light-text); 
+    margin-top: 0;
+    padding-top: 50px;
+}
+.sub-brand-toggles {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.brand-tab {
+    background: none;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, color 0.3s;
+}
+.brand-tab.active {
+    border-bottom-color: var(--action-blue);
+    color: var(--action-blue);
+    font-weight: 600;
+}
+
+/* --- NEW: Recommendations Block Styles (Vertical List) --- */
+.recommendations-grid {
+    display: grid;
+    /* Two columns on desktop for better separation */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px; /* Wide gap for visual separation */
+    padding-top: 20px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.recommendation-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.block-image {
+    /* Image container placed before details */
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.car-thumbnail {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.recommendation-block:hover .car-thumbnail {
+    transform: scale(1.05);
+}
+
+.block-details {
+    padding-left: 0;
+}
+.block-title {
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 5px;
+    /* Apply Playfair Display font here too */
+    font-family: 'Playfair Display', serif; 
+}
+.block-description {
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+.block-ctas {
+    display: flex;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.block-cta-link {
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--light-text);
+    border-bottom: 1px solid var(--action-blue);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+}
+.block-cta-link:hover {
+    color: var(--action-blue);
+    border-bottom-color: var(--light-text);
+}
+
+
+/* --- Footer --- */
+footer {
+    background-color: var(--primary-dark);
+    color: var(--light-text);
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9em;
+    border-top: 1px solid rgba(183, 143, 69, 0.1);
+}

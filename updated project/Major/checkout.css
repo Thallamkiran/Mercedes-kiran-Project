@@ -1,0 +1,302 @@
+/* ---------- GLOBAL LUXURY THEME ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+  --accent-gold: #d4af37;
+  --action-blue: #1e90ff;
+  --dark-bg: #0d0d0d;
+  --medium-bg: #1a1a1a;
+  --light-text: #f5f5f5;
+  --muted-text: #aaa;
+}
+
+/* ---------- BODY ---------- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #000, #141414);
+  color: var(--light-text);
+  overflow-x: hidden;
+}
+
+/* ---------- HEADER NAVBAR (reuses your existing style.css base) ---------- */
+.luxury-header {
+  background: rgba(0, 0, 0, 0.9);
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.main-navbar {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--light-text);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links .active-link {
+  color: var(--accent-gold);
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.mercedes-logo {
+  height: 55px;
+}
+
+/* ---------- PAGE TITLE ---------- */
+.page-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  margin-top: 50px;
+  margin-bottom: 30px;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.page-title::after {
+  content: "";
+  width: 80px;
+  height: 2px;
+  background: var(--action-blue);
+  display: block;
+  margin: 10px auto 0;
+}
+
+/* ---------- CHECKOUT MAIN ---------- */
+.checkout-main {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 60px 20px 100px;
+}
+
+/* ---------- STEP INDICATOR ---------- */
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 45px;
+}
+
+.step-indicator::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #333;
+  z-index: 1;
+}
+
+.step {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  width: 30%;
+  color: var(--muted-text);
+}
+
+.step-icon {
+  width: 45px;
+  height: 45px;
+  line-height: 45px;
+  border-radius: 50%;
+  background-color: #222;
+  color: #999;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 auto 10px;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+}
+
+.step.active .step-icon {
+  background-color: var(--action-blue);
+  color: white;
+  box-shadow: 0 0 15px var(--action-blue);
+  border-color: var(--action-blue);
+}
+
+.step.active .step-label {
+  color: var(--accent-gold);
+}
+
+/* ---------- CHECKOUT FORM CONTAINER ---------- */
+.checkout-form-container {
+  background-color: var(--medium-bg);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s ease;
+}
+
+/* ---------- FORM SECTIONS ---------- */
+.form-section {
+  display: none;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.form-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- INPUTS ---------- */
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--light-text);
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px;
+  background-color: #222;
+  border: 1px solid #555;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--action-blue);
+  box-shadow: 0 0 5px var(--action-blue);
+}
+
+/* ---------- BUTTONS ---------- */
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.btn-secondary {
+  background-color: #333;
+  color: var(--light-text);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #444;
+  transform: scale(1.03);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent-gold), var(--action-blue));
+  border: none;
+  color: black;
+  font-weight: 700;
+  padding: 12px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--action-blue);
+}
+
+/* ---------- ORDER SUMMARY ---------- */
+.order-summary-box {
+  background-color: #0d0d0d;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+}
+
+.order-summary-box h3 {
+  color: var(--accent-gold);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 8px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--light-text);
+  font-size: 0.95em;
+}
+
+.summary-item.total {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-top: 15px;
+  border-top: 1px dashed #555;
+  color: var(--action-blue);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .checkout-form-container {
+    padding: 25px;
+  }
+
+  .step-indicator {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .step-indicator::before {
+    display: none;
+  }
+
+  .step {
+    width: 100%;
+  }
+
+  .form-navigation {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="detail-title">Product Details</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="products-specific.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="luxury-header">
+        <nav class="main-navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="brand.html">Brand</a></li>
+            </ul>
+            <img src="logo.png" alt="Mercedes Logo Placeholder" class="mercedes-logo">
+            <div class="nav-icons">
+                <span style="color: white;"><i class="fas fa-search"></i></span>
+                <span style="color: white;"><i class="fas fa-user-circle"></i> Login</span>
+                <a href="cart.html" class="cart-link" style="color: white;"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content detail-page-layout">
+        <div id="product-detail-container">
+            <!-- Content filled by JavaScript -->
+        </div>
+        <p class="back-link-container"><a href="products.html">&larr; Back to all models</a></p>
+    </main>
+
+    <footer>
+        &copy; 2024 GearUp. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+            const catalogString = localStorage.getItem('products_catalog');
+            const products = catalogString ? JSON.parse(catalogString) : [];
+            const product = products.find(p => p.id === productId);
+
+            const container = document.getElementById('product-detail-container');
+
+            if (product) {
+                document.getElementById('detail-title').textContent = product.name;
+                const formatPrice = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
+
+                container.innerHTML = `
+                    <div class="detail-image-section">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="detail-info-section">
+                        <h1>${product.name}</h1>
+                        <p class="detail-price">${formatPrice(product.price)}</p>
+                        <p class="detail-description">${product.detail}</p>
+                        
+                        <h4 class="detail-features-header">Key Features</h4>
+                        <ul class="detail-features-list">
+                            <li>Category: ${product.category}</li>
+                            <li>Engine: 4.0L V8 Bi-Turbo (Mock)</li>
+                            <li>Top Speed: 250 km/h (Mock)</li>
+                            <li>0-100 km/h: 3.5s (Mock)</li>
+                        </ul>
+
+                        <button 
+                            class="hero-cta" 
+                            onclick="addToCart('${product.id}', '${product.name}')"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<p style="text-align: center; width: 100%;">Product not found.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

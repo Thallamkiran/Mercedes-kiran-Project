@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Services | GearUp</title>
+    
+    <link rel="stylesheet" href="sevices.css"> 
+    <link rel="stylesheet" href="services-specific.css"> <!-- NEW SERVICE CSS -->
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-banner">
+        <div class="banner-content">
+            <h3 class="tagline">YOUR PERFECT VEHICLE AWAITS</h3>
+        </div>
+    </div>
+
+    <header class="luxury-header">
+        <nav class="main-navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html" class="active-link">Services</a></li>
+                <li><a href="brand.html">Brand</a></li>
+            </ul>
+            
+            <img src="log.png" alt="Mercedes Logo Placeholder" class="mercedes-logo">
+            
+            <div class="nav-icons">
+                <span style="color: white;"><i class="fas fa-search"></i></span>
+                <span style="color: white;"><i class="fas fa-star"></i></span>
+                <span style="color: white;"><i class="fas fa-user-circle"></i> Login</span>
+                <a href="cart.html" class="cart-link" style="color: white;"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content service-main">
+        <h1 class="page-title">Premium Vehicle Services</h1>
+        <p class="service-intro">Experience ownership without compromise. From routine maintenance to bespoke detailing, our certified experts ensure your vehicle remains in pristine condition.</p>
+        
+        <div class="service-grid">
+            
+            <!-- Service Card 1: Maintenance -->
+            <div class="service-card">
+                <i class="fas fa-wrench service-icon"></i>
+                <h3 class="service-title">Certified Maintenance</h3>
+                <p>Scheduled service, technical checks, and fluid replacements performed by factory-trained specialists.</p>
+                <a href="#" class="service-cta">Book Service &rarr;</a>
+            </div>
+
+            <!-- Service Card 2: Financing -->
+            <div class="service-card">
+                <i class="fas fa-coins service-icon"></i>
+                <h3 class="service-title">Flexible Financing</h3>
+                <p>Tailored lease and loan options to make your next luxury vehicle acquisition seamless and simple.</p>
+                <a href="#" class="service-cta">Apply Now &rarr;</a>
+            </div>
+
+            <!-- Service Card 3: Parts -->
+            <div class="service-card">
+                <i class="fas fa-cogs service-icon"></i>
+                <h3 class="service-title">Genuine Parts & Repair</h3>
+                <p>Only authentic, manufacturer-guaranteed components used for integrity and longevity of your vehicle.</p>
+                <a href="#" class="service-cta">Order Parts &rarr;</a>
+            </div>
+
+            <!-- Service Card 4: Detailing -->
+            <div class="service-card">
+                <i class="fas fa-spray-can service-icon"></i>
+                <h3 class="service-title">Bespoke Detailing</h3>
+                <p>Hand-finished paint protection, interior conditioning, and ceramic coating for showroom perfection.</p>
+                <a href="#" class="service-cta">Schedule Detailing &rarr;</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2024 GearUp. All rights reserved.
+    </footer>
+
+    <!-- Script is only needed for the cart counter -->
+    <script src="script.js"></script> 
+</body>
+</html>

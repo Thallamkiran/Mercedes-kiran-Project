@@ -1,0 +1,235 @@
+/* =========================
+   GEARUP GLOBAL STYLES
+   Filename: style.css
+   Author: Kiran
+   ========================= */
+
+/* ---- Color Palette ---- */
+:root {
+    --primary-dark: #0d0d0d;
+    --secondary-dark: #1a1a1a;
+    --light-text: #f5f5f5;
+    --muted-text: #c9c9c9;
+    --accent-gold: #dad8d1;
+    --action-blue: #007bff;
+}
+
+/* ---- Global Reset ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---- General Body ---- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--primary-dark);
+    color: var(--light-text);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* ---- Top Banner ---- */
+.top-banner {
+    background: linear-gradient(90deg, var(--action-blue), var(--accent-gold));
+    color: var(--primary-dark);
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+/* ---- Navbar ---- */
+.luxury-header {
+    background-color: var(--secondary-dark);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 18px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.main-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 88%;
+    margin: auto;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--light-text);
+    font-weight: 500;
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover,
+.nav-links .active-link {
+    color: var(--accent-gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+.mercedes-logo {
+    width: 75px;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s;
+}
+
+.mercedes-logo:hover {
+    transform: rotate(10deg);
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.1rem;
+}
+
+.nav-icons i {
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-icons i:hover {
+    color: var(--accent-gold);
+}
+
+/* ---- Main Content ---- */
+.main-content {
+    width: 85%;
+    margin: 0 auto;
+    padding-top: 80px;
+    padding-bottom: 100px;
+}
+
+.page-title {
+    font-size: 2.8rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 35px;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ---- Buttons ---- */
+.hero-cta {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--action-blue), var(--accent-gold));
+    color: var(--primary-dark);
+    padding: 12px 30px;
+    border-radius: 40px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.hero-cta:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(90deg, var(--accent-gold), var(--action-blue));
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* ---- Cards ---- */
+.card {
+    background-color: var(--secondary-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 35px rgba(212,175,55,0.25);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px 20px;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: var(--accent-gold);
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--muted-text);
+}
+
+/* ---- Footer ---- */
+footer {
+    text-align: center;
+    padding: 25px 0;
+    background-color: var(--secondary-dark);
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    border-top: 1px solid #222;
+    letter-spacing: 0.5px;
+}
+
+/* ---- Scroll Animations ---- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .main-navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-cta {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}

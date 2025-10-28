@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Dealership - Home</title>
+    <link rel="stylesheet" href="indexx.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="banner-content">
+            <h3 class="tagline">MAKE YOUR DREAMS TRUE</h3>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="luxury-header">
+        <nav class="main-navbar">
+            <ul class="nav-links">
+                <li><a href="indexx.html" class="active-link">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="brand.html">Brand</a></li>
+            </ul>
+            
+            <img src="log.png" alt="Mercedes Logo Placeholder" class="mercedes-logo">
+            
+            <div class="nav-icons">
+                <span style="color: white;"><i class="fas fa-search"></i></span>
+                <span style="color: white;"><i class="fas fa-star"></i></span>
+                <span style="color: white;"><i class="fas fa-user-circle"></i> Login</span>
+                <a href="cart.html" class="cart-link" style="color: white;"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cinematic Hero Section with Video -->
+    <div class="cinematic-hero-container">
+        <video autoplay muted loop playsinline class="background-video">
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="hero-content">
+            <span class="dream-days-text">Luxury Vehicle Spotlight</span>
+            <h1>Dream Days by GearUp</h1>
+            <p>Discover a curated selection of vehicles designed for the road ahead.</p>
+            <a href="products.html" class="hero-cta">Explore Now</a>
+        </div>
+    </div>
+    
+    <!-- Recommendations Section -->
+    <main class="recommendations-section">
+        <h2 class="recommendations-title">Our Recommendations.</h2>
+        
+        <!-- Toggle buttons -->
+        <div class="sub-brand-toggles">
+            <a href="products.html" class="brand-tab active">Luxury Models</a>
+            <a href="products.html" class="brand-tab">Performance</a>
+            <a href="products.html" class="brand-tab">Electric</a>
+        </div>
+
+        <!-- Recommendation Blocks -->
+        <div class="recommendations-grid">
+            
+            <!-- Block 1 -->
+            <div class="recommendation-block" id="block-g450d">
+                <div class="block-image">
+                    <img src="adventure_suv.jpg" alt="Adventure SUV" class="car-thumbnail">
+                </div>
+                <div class="block-details">
+                    <h3 class="block-title">The All-New Adventure SUV</h3>
+                    <p class="block-description">Unmatched power meets rugged elegance.</p>
+                    <div class="block-ctas">
+                        <a href="products.html" class="block-cta-link">Find available cars</a>
+                        <a href="products.html" class="block-cta-link">Learn more</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 2 -->
+            <div class="recommendation-block" id="block-gle">
+                <div class="block-image">
+                    <img src="GLS Premium SUV.jpg" alt="Comfort Cruiser" class="car-thumbnail">
+                </div>
+                <div class="block-details">
+                    <h3 class="block-title">The GLE Comfort Cruiser</h3>
+                    <p class="block-description">Spacious, smart, and ready for the long road.</p>
+                    <div class="block-ctas">
+                        <a href="products.html" class="block-cta-link">Find available cars</a>
+                        <a href="products.html" class="block-cta-link">Learn more</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2024 GearUp. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>

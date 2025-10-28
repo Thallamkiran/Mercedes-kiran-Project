@@ -1,0 +1,101 @@
+/* ------------------------------------------------ */
+/* --- DEDICATED SERVICE PAGE STYLES --- */
+/* ------------------------------------------------ */
+
+.service-main {
+    padding-top: 50px;
+    padding-bottom: 80px;
+    max-width: 1000px;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    text-align: center;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.service-intro {
+    text-align: center;
+    font-size: 1.1em;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.service-grid {
+    display: grid;
+    /* Two columns on desktop */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    padding: 20px 0;
+}
+
+.service-card {
+    background-color: var(--nav-bg-dark); /* Dark background from global CSS */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    border-top: 3px solid transparent;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-top-color 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    border-top-color: var(--action-blue); /* Blue highlight on hover */
+}
+
+.service-icon {
+    font-size: 2.5em;
+    color: var(--accent-gold); /* Gold icon color */
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+.service-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--light-text);
+}
+
+.service-card p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.service-cta {
+    display: inline-block;
+    color: var(--action-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    padding-bottom: 3px;
+    border-bottom: 2px solid var(--action-blue);
+}
+
+.service-cta:hover {
+    color: var(--hover-gold-glow);
+    border-bottom-color: var(--hover-gold-glow);
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-card {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}

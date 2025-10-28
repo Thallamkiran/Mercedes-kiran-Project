@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    
+    <link rel="stylesheet" href="carts.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Cart Specific CSS Overrides (Can be moved to cart-specific.css later) --- */
+        .cart-main {
+            max-width: 1000px;
+            padding-top: 50px;
+            padding-bottom: 100px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: #1a1a1a;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        
+        .cart-table th {
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            background-color: #0d0d0d;
+        }
+
+        .cart-table tr:hover {
+            background-color: #2a2a2a;
+        }
+        
+        .item-name {
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1em;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .item-quantity input {
+            width: 50px;
+            padding: 5px;
+            background-color: #333;
+            border: 1px solid #555;
+            color: white;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #e30730; /* Red color for delete action */
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        .remove-btn:hover {
+            color: red;
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            border-left: 5px solid var(--action-blue);
+        }
+
+        .total-text {
+            font-size: 1.8em;
+            color: var(--accent-gold);
+        }
+        /* New checkout button class */
+        .checkout-btn-gold {
+            background-color: var(--accent-gold); 
+            color: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .checkout-btn-gold:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <div class="banner-content">
+            <h3 class="tagline">YOUR PERFECT VEHICLE AWAITS</h3>
+        </div>
+    </div>
+
+    <header class="luxury-header">
+        <nav class="main-navbar">
+            <ul class="nav-links">
+                <li><a href="indexx.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="brand.html">Brand</a></li>
+            </ul>
+            
+            <img src="log.png" alt="Mercedes Logo Placeholder" class="mercedes-logo">
+            
+            <div class="nav-icons">
+                <span style="color: white;"><i class="fas fa-search"></i></span>
+                <span style="color: white;"><i class="fas fa-star"></i></span>
+                <span style="color: white;"><i class="fas fa-user-circle"></i> Login</span>
+                <a href="cart.html" class="cart-link" style="color: white;"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content cart-main">
+        <h1 class="page-title">Your Reserved Vehicles</h1>
+        <p class="service-intro" id="cart-message">Review the luxury vehicles currently in your cart.</p>
+        
+        <div id="cart-content">
+            <!-- Cart table and items will be dynamically inserted here -->
+        </div>
+        
+        <a href="products.html" class="hero-cta" style="margin-top: 30px;">Continue Shopping</a>
+
+    </main>
+
+    <footer>
+        &copy; 2024 GearUp. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script> 
+    <script>
+        // --- Cart Specific Logic ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get data from localStorage (catalog for lookup, cart for items)
+            const cart = getCart(); // Function from script.js
+            const catalog = JSON.parse(localStorage.getItem('products_catalog') || '[]');
+            const cartContentDiv = document.getElementById('cart-content');
+            
+            let grandTotal = 0;
+
+            const formatPrice = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
+
+            if (cart.length === 0) {
+                cartContentDiv.innerHTML = '<p style="text-align: center; color: var(--light-text); font-size: 1.2em;">Your cart is empty. Time to find your dream car!</p>';
+                document.getElementById('cart-message').style.display = 'none';
+                return;
+            }
+            
+            // Group items to count quantity (since cart is just an array of IDs/Names)
+            const groupedItems = cart.reduce((acc, item) => {
+                const existing = acc.find(i => i.id === item.id);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    const productData = catalog.find(p => p.id === item.id);
+                    if (productData) {
+                         acc.push({ ...productData, quantity: 1 });
+                    }
+                }
+                return acc;
+            }, []);
+
+            let tableHTML = `
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Model</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body">
+            `;
+
+            groupedItems.forEach((item, index) => {
+                const subtotal = item.price * item.quantity;
+                grandTotal += subtotal;
+
+                tableHTML += `
+                    <tr data-id="${item.id}">
+                        <td><img src="${item.image}" alt="${item.name}" class="item-image"></td>
+                        <td class="item-name">${item.name}</td>
+                        <td>${formatPrice(item.price)}</td>
+                        <td class="item-quantity">${item.quantity}</td>
+                        <td>${formatPrice(subtotal)}</td>
+                        <td>
+                            <button class="remove-btn" onclick="removeItemFromCart('${item.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `</tbody></table>`;
+            cartContentDiv.innerHTML = tableHTML;
+            
+            // --- Summary Section ---
+            cartContentDiv.innerHTML += `
+                <div class="cart-summary">
+                    <button class="hero-cta" onclick="clearCart()">Clear All Items</button>
+                    <div class="total-text">Grand Total: ${formatPrice(grandTotal)}</div>
+                    
+                    <!-- FIX: Link the button to the new checkout page -->
+                    <a href="checkout.html" class="hero-cta checkout-btn-gold">Proceed to Checkout</a>
+                </div>
+            `;
+        });
+        
+        // --- Global Functions for Cart Management ---
+        
+        // Function to remove a single item instance
+        window.removeItemFromCart = function(itemId) {
+            let cart = getCart();
+            
+            // Find the index of the first occurrence of the item ID
+            const index = cart.findIndex(item => item.id === itemId);
+            
+            if (index > -1) {
+                cart.splice(index, 1); // Remove only one instance
+                saveCart(cart); // Update local storage and counter
+                document.location.reload(); // Reload page to update table (simple refresh solution)
+            }
+        };
+
+        // Function to clear all items
+        window.clearCart = function() {
+            // Replaced window.confirm with a custom implementation using alert() as per rules
+            alert("This feature would typically confirm via a modal dialogue.");
+            
+            // For a final project, you must implement a custom modal UI here.
+            // For functionality:
+            if (true /* Replace with your custom modal result: || customConfirm('Are you sure?') */) {
+                 localStorage.removeItem('cart');
+                 document.location.reload(); // Reload page to reflect empty cart
+            }
+        };
+        
+        // NOTE: The getCart and saveCart functions are assumed to be in script.js
+        // The updateCartCounter function is also assumed to be in script.js
+    </script>
+</body>
+</html>

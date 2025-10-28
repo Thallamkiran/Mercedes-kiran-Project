@@ -1,0 +1,205 @@
+/* ------------------------------------------------ */
+/* --- PRODUCT PAGE SPECIFIC STYLES (products.html) --- */
+/* ------------------------------------------------ */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+    gap: 40px; /* Space between cards */
+    max-width: 1200px;
+    margin: 50px auto; /* Center the grid with top/bottom margin */
+    padding: 0 20px;
+}
+
+.product-card {
+    background-color: #1a1a1a; /* Darker background for contrast */
+    border-radius: 12px;
+    overflow: hidden; /* Ensures image corners are rounded */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); /* Stronger shadow */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column; /* Stack image and details vertically */
+    animation: slideInUp 0.8s ease-out forwards;
+    opacity: 0; /* Hidden initially for animation */
+}
+
+/* Staggered animation for product cards */
+.product-grid .product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-grid .product-card:nth-child(2) { animation-delay: 0.2s; }
+.product-grid .product-card:nth-child(3) { animation-delay: 0.3s; }
+.product-grid .product-card:nth-child(4) { animation-delay: 0.4s; }
+.product-grid .product-card:nth-child(5) { animation-delay: 0.5s; }
+/* Add more if you have more than 5 cards to stagger */
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02); /* Lift and slightly enlarge */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.4); /* More intense glow */
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px; /* Fixed height for consistent image size */
+    object-fit: cover; /* Ensures images cover the area without distortion */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+    transition: transform 0.6s ease-in-out; /* Smooth zoom on hover */
+}
+
+.product-card:hover img {
+    transform: scale(1.08); /* Slight zoom effect on image hover */
+}
+
+.product-details {
+    padding: 25px;
+    flex-grow: 1; /* Allows details section to expand */
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+    color: white; /* Prominent title */
+    margin-top: 0;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.product-category {
+    font-size: 0.9em;
+    color: var(--action-blue); /* Category in accent blue */
+    margin-bottom: 15px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+}
+
+.product-price {
+    font-size: 1.5em;
+    color: var(--accent-gold); /* Price in gold for luxury feel */
+    font-weight: 700;
+    margin-bottom: 25px;
+    margin-top: auto; /* Pushes price to the bottom if other content is short */
+}
+
+.card-cta-blue {
+    display: inline-block;
+    background-color: var(--action-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 169, 224, 0.3);
+}
+
+.card-cta-blue:hover {
+    background-color: #007bb8; /* Darker blue on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 169, 224, 0.5);
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-dark);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px; /* Space from the CTA button */
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--accent-gold);
+    color: var(--primary-dark); /* Dark text on gold hover */
+    border-color: var(--accent-gold);
+}
+
+/* ------------------------------------------------ */
+/* --- BRAND TABS (All Models, Luxury, etc.) --- */
+/* ------------------------------------------------ */
+.sub-brand-toggles .brand-tab {
+    background: none;
+    border: none;
+    color: var(--light-text);
+    padding: 12px 25px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--transition-speed), color var(--transition-speed);
+    font-weight: 500;
+    font-size: 1.05em;
+    letter-spacing: 0.5px;
+    position: relative; /* For the subtle glow effect */
+}
+
+.sub-brand-toggles .brand-tab:hover {
+    color: var(--hover-gold-glow);
+}
+
+.sub-brand-toggles .brand-tab.active {
+    border-bottom-color: var(--action-blue);
+    color: var(--action-blue);
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 169, 224, 0.4);
+}
+
+/* ------------------------------------------------ */
+/* --- RESPONSIVE DESIGN --- */
+/* ------------------------------------------------ */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* Single column layout */
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .product-card {
+        max-width: 400px; /* Limit width on smaller screens */
+        margin: 0 auto;
+    }
+
+    .product-title {
+        font-size: 1.6em;
+    }
+
+    .product-price {
+        font-size: 1.3em;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-details {
+        padding: 20px;
+    }
+
+    .product-title {
+        font-size: 1.4em;
+    }
+
+    .product-price {
+        font-size: 1.2em;
+    }
+
+    .card-cta-blue,
+    .add-to-cart-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .sub-brand-toggles {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+
+    .brand-tab {
+        padding: 10px 18px;
+        font-size: 0.9em;
+    }
+}

@@ -1,0 +1,126 @@
+/* --- New Home Page Specific Styles --- */
+
+.top-banner {
+    background-color: #0d0d0d; /* Very dark background */
+    color: white;
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 60px; /* Space for the banner */
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 20px;
+    position: relative;
+}
+
+.top-banner .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tagline {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0;
+    /* Aligns the "MAKE YOUR DREAMS TRUE" text to the left */
+    position: absolute; 
+    left: 20px; 
+}
+
+/* Adjusting the main header/nav to match the image structure */
+header {
+    background-color: #3f0505; /* The dark maroon strip below the banner */
+    box-shadow: none;
+    padding: 0;
+}
+
+.navbar {
+    background-color: transparent; /* Makes the navbar transparent over the header background */
+}
+
+
+/* --- Central Welcome Section --- */
+
+.home-main-content {
+    background-color: #a8a8a8; /* The main gray background */
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 40px 20px;
+    color: #333; /* Dark text for the gray background */
+}
+
+.welcome-section h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border-bottom: none; /* Remove border from previous H1 style */
+}
+
+.welcome-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.browse-btn {
+    background-color: #e30730; /* Bright red color from the image */
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.browse-btn:hover {
+    background-color: #c7062a;
+}
+
+
+/* --- Bottom Hero Image Section --- */
+
+.hero-image-section {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.9)), 
+                url('https://via.placeholder.com/1200x500/000000/FFFFFF?text=Speed+Your+Wings+Car+Image') no-repeat center center/cover;
+    height: 400px;
+    border-radius: 10px 10px 0 0; 
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.5); /* Shadow to create the floating effect */
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+}
+
+.hero-text h2 {
+    font-size: 3em;
+    font-weight: 900;
+    margin: 0;
+    border-bottom: none;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.hero-text p {
+    font-size: 1.2em;
+}

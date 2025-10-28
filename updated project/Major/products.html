@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Available Cars</title>
+    
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="products-specific.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-banner">
+        <div class="banner-content">
+            <h3 class="tagline">YOUR PERFECT VEHICLE AWAITS</h3>
+        </div>
+    </div>
+
+    <header class="luxury-header">
+        <nav class="main-navbar">
+            <ul class="nav-links">
+                <li><a href="indexx.html">Home</a></li>
+                <li><a href="products.html" class="active-link">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="brand.html">Brand</a></li>
+            </ul>
+            
+            <img src="log.png" alt="Mercedes Logo Placeholder" class="mercedes-logo">
+            
+            <div class="nav-icons">
+                <span style="color: white;"><i class="fas fa-search"></i></span>
+                <span style="color: white;"><i class="fas fa-star"></i></span>
+                <span style="color: white;"><i class="fas fa-user-circle"></i> Login</span>
+                <a href="cart.html" class="cart-link" style="color: white;"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1 class="recommendations-title" style="padding-top: 30px;">Available Models</h1>
+        <p style="margin-bottom: 30px;">Filter by category, price, or body style.</p>
+        
+        <!-- Filter buttons are now non-functional placeholders -->
+        <div class="sub-brand-toggles">
+            <button class="brand-tab active">All Models</button>
+            <button class="brand-tab">Luxury</button>
+            <button class="brand-tab">Performance</button>
+            <button class="brand-tab">Electric</button>
+        </div>
+
+        <div class="product-grid" id="product-list">
+            
+            <!-- PRODUCT CARD 1: G-Class Adventure SUV (Luxury) -->
+            <div class="product-card">
+                <img src="adventure_suv.jpg" alt="G-Class Adventure SUV">
+                <div class="product-details">
+                    <h3 class="product-title">G-Class Adventure SUV</h3>
+                    <p class="product-category">Luxury</p>
+                    <p class="product-price">₹18,000,000</p>
+                    <a href="product-detail.html?id=g450d" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('g450d', 'G-Class Adventure SUV')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 2: GLE Comfort Cruiser (Luxury) -->
+            <div class="product-card">
+                <img src="GLE Comfort Cruiser.jpg" alt="GLE Comfort Cruiser">
+                <div class="product-details">
+                    <h3 class="product-title">GLE Comfort Cruiser</h3>
+                    <p class="product-category">Luxury</p>
+                    <p class="product-price">₹10,500,000</p>
+                    <a href="product-detail.html?id=gle_lwb" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('gle_lwb', 'GLE Comfort Cruiser')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 3: C-Class Executive Sedan (Luxury) -->
+            <div class="product-card">
+                <img src="C-Class Executive Sedans.jpg" alt="C-Class Executive Sedan">
+                <div class="product-details">
+                    <h3 class="product-title">C-Class Executive Sedan</h3>
+                    <p class="product-category">Luxury</p>
+                    <p class="product-price">₹5,800,000</p>
+                    <a href="product-detail.html?id=c_class" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('c_class', 'C-Class Executive Sedan')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 4: S-Class Flagship (Luxury) -->
+            <div class="product-card">
+                <img src="S-Class Flagship.jpg" alt="S-Class Flagship">
+                <div class="product-details">
+                    <h3 class="product-title">S-Class Flagship</h3>
+                    <p class="product-category">Luxury</p>
+                    <p class="product-price">₹20,000,000</p>
+                    <a href="product-detail.html?id=s_class" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('s_class', 'S-Class Flagship')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCT CARD 5: CLA Coupe (Luxury) -->
+            <div class="product-card">
+                <img src="CLA Coupe.webp" alt="CLA Coupe">
+                <div class="product-details">
+                    <h3 class="product-title">CLA Coupe</h3>
+                    <p class="product-category">Luxury</p>
+                    <p class="product-price">₹4,500,000</p>
+                    <a href="product-detail.html?id=cla" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('cla', 'CLA Coupe')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCT CARD 6: GLS Premium SUV (Luxury) -->
+            <div class="product-card">
+                <img src="GLS Premium SUV.jpg" alt="GLS Premium SUV">
+                <div class="product-details">
+                    <h3 class="product-title">GLS Premium SUV</h3>
+                    <p class="product-category">Luxury</p>
+                    <p class="product-price">₹23,000,000</p>
+                    <a href="product-detail.html?id=gls" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('gls', 'GLS Premium SUV')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 7: AMG GT Performance Coupe (Performance) -->
+            <div class="product-card">
+                <img src="AMG GT Performance Coupe.jpg" alt="AMG GT Performance Coupe">
+                <div class="product-details">
+                    <h3 class="product-title">AMG GT Performance Coupe</h3>
+                    <p class="product-category">Performance</p>
+                    <p class="product-price">₹25,000,000</p>
+                    <a href="product-detail.html?id=amg_gt" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('amg_gt', 'AMG GT Performance Coupe')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCT CARD 8: AMG C 63 S E Performance (Performance) -->
+            <div class="product-card">
+                <img src="AMG C 63 S E Performance.jpg" alt="AMG C 63 S E Performance">
+                <div class="product-details">
+                    <h3 class="product-title">AMG C 63 S E Performance</h3>
+                    <p class="product-category">Performance</p>
+                    <p class="product-price">₹22,000,000</p>
+                    <a href="product-detail.html?id=amg_c63" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('amg_c63', 'AMG C 63 S E Performance')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 9: AMG A 45 Hatchback (Performance) -->
+            <div class="product-card">
+                <img src="MG A 45 Hatchback.jpg" alt="AMG A 45 Hatchback">
+                <div class="product-details">
+                    <h3 class="product-title">AMG A 45 Hatchback</h3>
+                    <p class="product-category">Performance</p>
+                    <p class="product-price">₹6,800,000</p>
+                    <a href="product-detail.html?id=amg_a45" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('amg_a45', 'AMG A 45 Hatchback')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 10: AMG SL Roadster (Performance) -->
+            <div class="product-card">
+                <img src="AMG SL Roadster.jpeg" alt="AMG SL Roadster">
+                <div class="product-details">
+                    <h3 class="product-title">AMG SL Roadster</h3>
+                    <p class="product-category">Performance</p>
+                    <p class="product-price">₹35,000,000</p>
+                    <a href="product-detail.html?id=sl_roadster" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('sl_roadster', 'AMG SL Roadster')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCT CARD 11: EQS Electric Sedan (Electric) -->
+            <div class="product-card">
+                <img src="EQS Electric Sedan.jpg" alt="EQS Electric Sedan">
+                <div class="product-details">
+                    <h3 class="product-title">EQS Electric Sedan</h3>
+                    <p class="product-category">Electric</p>
+                    <p class="product-price">₹16,000,000</p>
+                    <a href="product-detail.html?id=eqs_sedan" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('eqs_sedan', 'EQS Electric Sedan')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 12: EQA Compact Electric SUV (Electric) -->
+            <div class="product-card">
+                <img src="EQA Compact Electric SUV.avif" alt="EQA Compact Electric SUV">
+                <div class="product-details">
+                    <h3 class="product-title">EQA Compact Electric SUV</h3>
+                    <p class="product-category">Electric</p>
+                    <p class="product-price">₹6,500,000</p>
+                    <a href="product-detail.html?id=eqa_suv" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('eqa_suv', 'EQA Compact Electric SUV')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT CARD 13: EQE Electric Executive (Electric) -->
+            <div class="product-card">
+                <img src="EQE Electric Executive.avif" alt="EQE Electric Executive">
+                <div class="product-details">
+                    <h3 class="product-title">EQE Electric Executive</h3>
+                    <p class="product-category">Electric</p>
+                    <p class="product-price">₹12,000,000</p>
+                    <a href="product-detail.html?id=eqe" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('eqe', 'EQE Electric Executive')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCT CARD 14: EQB Family Electric SUV (Electric) -->
+            <div class="product-card">
+                <img src="EQB Family Electric SUV.jpeg" alt="EQB Family Electric SUV">
+                <div class="product-details">
+                    <h3 class="product-title">EQB Family Electric SUV</h3>
+                    <p class="product-category">Electric</p>
+                    <p class="product-price">₹7,800,000</p>
+                    <a href="product-detail.html?id=eqb_suv" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('eqb_suv', 'EQB Family Electric SUV')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCT CARD 15: EQG Electric G-Wagon (Electric) -->
+            <div class="product-card">
+                <img src="EQG Electric G-Wagon.webp" alt="EQG Electric G-Wagon">
+                <div class="product-details">
+                    <h3 class="product-title">EQG Electric G-Wagon</h3>
+                    <p class="product-category">Electric</p>
+                    <p class="product-price">₹30,000,000</p>
+                    <a href="product-detail.html?id=eqg_suv" class="card-cta-blue">View Details</a>
+                    <button class="add-to-cart-btn" onclick="addToCart('eqg_suv', 'EQG Electric G-Wagon')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2024 GearUp. All rights reserved.
+    </footer>
+    <!-- Inside products.html -->
+<div class="product-grid" id="product-list">
+    <!-- PRODUCTS WILL BE INJECTED HERE BY products.js -->
+</div>
+
+<!-- Scripts must be at the bottom -->
+<script src="script.js"></script> 
+<script src="products.js"></script>
+
+    <script src="script.js"></script> 
+    <!-- REMOVED products.js HERE since rendering is now static -->
+</body>
+</html>
